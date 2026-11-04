@@ -1,0 +1,108 @@
+.ribbon {
+  height: 46px;
+  min-height: 46px;
+  padding: 0 14px;
+  gap: 24px;
+  border-bottom: 1px solid #303741;
+  background: #191d23;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.ribbon-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ribbon-brand svg {
+  color: #b6eaa1;
+}
+.ribbon nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 100%;
+}
+.file-menu {
+  position: relative;
+}
+.ribbon-menu-button,
+.ribbon .workspace-menu > button {
+  padding: 7px 10px;
+  font-size: 11px;
+  gap: 5px;
+}
+.ribbon-menu-button.on,
+.ribbon .workspace-menu > button.on {
+  background: #303a2f;
+  color: #d0edc5;
+}
+.file-dropdown {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 5px);
+  z-index: 25;
+  width: 210px;
+  padding: 5px;
+  background: #222831;
+  border: 1px solid #434d59;
+  border-radius: 6px;
+  box-shadow: 0 12px 30px #0007;
+}
+.file-dropdown button {
+  display: flex;
+  width: 100%;
+  justify-content: flex-start;
+  padding: 10px;
+  font-size: 11px;
+  gap: 10px;
+  border-radius: 3px;
+}
+.file-dropdown button:focus-visible {
+  outline: 1px solid #9dbd91;
+  outline-offset: -1px;
+  background: #303a2f;
+}
+.file-dropdown svg {
+  color: #9facba;
+}
+.ribbon .workspace-menu {
+  position: relative;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.ribbon .workspace-menu > button > svg {
+  display: none;
+}
+.ribbon .view-menu {
+  top: calc(100% + 5px);
+  left: 0;
+  z-index: 25;
+}
+.ribbon-export {
+  margin-left: auto;
+  border: 1px solid #52634b;
+  background: #303f2c;
+  color: #c9e8bb;
+  padding: 6px 11px;
+  font-size: 10px;
+}
+.ribbon-export:hover {
+  background: #405537;
+}
+.dock-guides {
+  top: 0;
+}
+@media (max-width: 1050px) {
+  .ribbon {
+    gap: 14px;
+  }
+  .ribbon-brand {
+    font-size: 11px;
+  }
+}
