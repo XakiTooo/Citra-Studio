@@ -27,9 +27,41 @@
   overflow: hidden;
   background: #18191e;
 }
+.studio-panel-flow {
+  container: filter-flow / size;
+}
 .studio-panel-flow > .flow-panel {
   height: 100%;
   background: #292b33;
+}
+@container filter-flow (max-aspect-ratio: 1/1) {
+  .studio-panel-flow .flow-panel .flow,
+  .studio-panel-flow .flow-pair {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .studio-panel-flow .flow {
+    min-height: 0;
+  }
+  .studio-panel-flow .flow-pair {
+    flex-shrink: 0;
+  }
+  .studio-panel-flow .flow-card {
+    width: 100%;
+  }
+  .studio-panel-flow .flow-source,
+  .studio-panel-flow .arrow {
+    align-self: center;
+  }
+  .studio-panel-flow .arrow,
+  .studio-panel-flow .flow-reorder svg {
+    transform: rotate(90deg);
+  }
+  .studio-panel-flow .filter-drop-before {
+    border-left: 0;
+    border-top: 3px solid #b6eaa1;
+    padding: 8px 0 0;
+  }
 }
 .studio-tab {
   display: flex;

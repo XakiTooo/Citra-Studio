@@ -434,6 +434,17 @@ export default function App() {
     setActive(key);
     rememberedMethods.current[groupFor(id).id] = id;
   }
+  function resetMethod(id: string) {
+    const existing = stepFor(id);
+    if (!existing) return;
+    setSteps((current) =>
+      current.map((step) =>
+        step.key === existing.key
+          ? { ...step, value: method(id).initial, parameters: undefined }
+          : step,
+      ),
+    );
+  }
   function toggleMethod(id: string, enabled: boolean) {
     const existing = stepFor(id);
     if (!existing) {
@@ -799,6 +810,21 @@ export default function App() {
                         {m.name}
                       </label>
                       <button
+                        aria-label={`Reset pengaturan ${m.name}`}
+                        disabled={
+                          !step ||
+                          (step.value === m.initial &&
+                            !m.controls?.some(
+                              (control) =>
+                                (step.parameters?.[control.id] ??
+                                  control.initial) !== control.initial,
+                            ))
+                        }
+                        onClick={() => resetMethod(id)}
+                      >
+                        <RotateCcw size={13} /> Reset
+                      </button>
+                      <button
                         aria-label={`Lihat kode ${m.name}`}
                         className="explain-button"
                         title="Kode dan penjelasan"
@@ -965,10 +991,10 @@ export default function App() {
                               ? `${Object.values(s.parameters ?? {}).filter((v) => v !== 0).length} penyesuaian`
                               : displayValue(s.id, s.value, method(s.id).unit)}
                           </small>
-                          <div>
+                          <div className="flow-reorder">
                             <button
                               disabled={i === 0}
-                              aria-label="Pindah ke kiri"
+                              aria-label="Pindah satu posisi lebih awal"
                               onClick={(e) => {
                                 e.stopPropagation();
                                 reorder(s.key, -1);
@@ -978,7 +1004,7 @@ export default function App() {
                             </button>
                             <button
                               disabled={i === steps.length - 1}
-                              aria-label="Pindah ke kanan"
+                              aria-label="Pindah satu posisi lebih akhir"
                               onClick={(e) => {
                                 e.stopPropagation();
                                 reorder(s.key, 1);
